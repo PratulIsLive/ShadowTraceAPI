@@ -1,3 +1,4 @@
+
 using System.Text.Json;
 using ShadowTraceAPI.DTOs;
 using ShadowTraceAPI.Exceptions;
@@ -7,10 +8,14 @@ namespace ShadowTraceAPI.Middleware;
 public class GlobalExceptionMiddleware
 {
     private readonly RequestDelegate _next;
+    private readonly ILogger<GlobalExceptionMiddleware> _logger;
 
-    public GlobalExceptionMiddleware(RequestDelegate next)
+    public GlobalExceptionMiddleware(
+        RequestDelegate next,
+        ILogger<GlobalExceptionMiddleware> logger)
     {
         _next = next;
+        _logger = logger;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -21,6 +26,8 @@ public class GlobalExceptionMiddleware
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "An unexpected error occurred.");
+
             context.Response.ContentType = "application/json";
 
             context.Response.StatusCode = ex switch
@@ -32,10 +39,15 @@ public class GlobalExceptionMiddleware
                 _ => StatusCodes.Status500InternalServerError
             };
 
+            var message = context.Response.StatusCode ==
+                          StatusCodes.Status500InternalServerError
+                ? "An unexpected server error occurred."
+                : ex.Message;
+
             var response = new ErrorResponse
             {
                 StatusCode = context.Response.StatusCode,
-                Message = ex.InnerException?.Message ?? ex.Message
+                Message = message
             };
 
             var json = JsonSerializer.Serialize(response);

@@ -1,7 +1,9 @@
+
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using ShadowTraceAPI.Data;
 using ShadowTraceAPI.Interfaces;
 using ShadowTraceAPI.Middleware;
@@ -10,59 +12,76 @@ using ShadowTraceAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 // Adding Services
 
 builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
+// Swagger with JWT Authorization
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Enter your JWT token."
+    });
+
+    options.AddSecurityRequirement(document =>
+        new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+        });
+});
 
 // Database
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
- 
 
 // Dependency Injection
 
-    // Utilities
-    builder.Services.AddHttpContextAccessor();
-    builder.Services.AddScoped<PasswordService>();
-    builder.Services.AddScoped<JwtService>();
-    builder.Services.AddScoped<ActivityLogger>();
+// Utilities
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<PasswordService>();
+builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<ActivityLogger>();
 
-    // Current User
-    builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+// Current User
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
-    // Authentication
-    builder.Services.AddScoped<IAuthService, AuthService>();
+// Authentication
+builder.Services.AddScoped<IAuthService, AuthService>();
 
-    // Case
-    builder.Services.AddScoped<ICaseRepository, CaseRepository>();
-    builder.Services.AddScoped<CaseService>();
+// User Management
+builder.Services.AddScoped<IUserService, UserService>();
 
-    // Evidence
-    builder.Services.AddScoped<IEvidenceRepository, EvidenceRepository>();
-    builder.Services.AddScoped<IEvidenceService, EvidenceService>();
+// Case
+builder.Services.AddScoped<ICaseRepository, CaseRepository>();
+builder.Services.AddScoped<CaseService>();
 
-    // Suspect
-    builder.Services.AddScoped<ISuspectRepository, SuspectRepository>();
-    builder.Services.AddScoped<ISuspectService, SuspectService>();
+// Evidence
+builder.Services.AddScoped<IEvidenceRepository, EvidenceRepository>();
+builder.Services.AddScoped<IEvidenceService, EvidenceService>();
 
-    // Case-Suspect
-    builder.Services.AddScoped<ICaseSuspectRepository, CaseSuspectRepository>();
-    builder.Services.AddScoped<ICaseSuspectService, CaseSuspectService>();
+// Suspect
+builder.Services.AddScoped<ISuspectRepository, SuspectRepository>();
+builder.Services.AddScoped<ISuspectService, SuspectService>();
 
-    // Activity
-    builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
-    builder.Services.AddScoped<IActivityService, ActivityService>();
+// Case-Suspect
+builder.Services.AddScoped<ICaseSuspectRepository, CaseSuspectRepository>();
+builder.Services.AddScoped<ICaseSuspectService, CaseSuspectService>();
 
-    // Dashboard
-    builder.Services.AddScoped<IDashboardService, DashboardService>();
+// Activity
+builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+builder.Services.AddScoped<IActivityService, ActivityService>();
 
+// Dashboard
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 // JWT Authentication
 
@@ -87,17 +106,14 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
-
 // Build Application
 
 var app = builder.Build();
-
 
 // Swagger
 
 app.UseSwagger();
 app.UseSwaggerUI();
-
 
 // Middleware
 

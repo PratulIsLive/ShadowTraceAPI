@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShadowTraceAPI.DTOs.CaseSuspect;
@@ -7,7 +8,7 @@ namespace ShadowTraceAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-
+[Authorize]
 public class CaseSuspectsController : ControllerBase
 {
     private readonly ICaseSuspectService _service;
@@ -17,6 +18,8 @@ public class CaseSuspectsController : ControllerBase
         _service = service;
     }
 
+    // Admin and Investigator can assign suspects to cases
+    [Authorize(Roles = "Admin,Investigator")]
     [HttpPost]
     public async Task<ActionResult<CaseSuspectResponse>> Assign(
         AssignSuspectRequest request)
@@ -25,6 +28,7 @@ public class CaseSuspectsController : ControllerBase
         return Created(string.Empty, response);
     }
 
+    // All authenticated users can view suspects linked to a case
     [HttpGet("case/{caseId}")]
     public async Task<ActionResult<IEnumerable<CaseSuspectSummaryResponse>>> GetByCase(
         int caseId)
@@ -33,6 +37,7 @@ public class CaseSuspectsController : ControllerBase
         return Ok(response);
     }
 
+    // All authenticated users can view cases linked to a suspect
     [HttpGet("suspect/{suspectId}")]
     public async Task<ActionResult<IEnumerable<CaseSuspectResponse>>> GetBySuspect(
         int suspectId)
@@ -41,6 +46,8 @@ public class CaseSuspectsController : ControllerBase
         return Ok(response);
     }
 
+    // Admin and Supervisor can remove suspect-case links
+    [Authorize(Roles = "Admin,Supervisor")]
     [HttpDelete]
     public async Task<IActionResult> Remove(RemoveSuspectRequest request)
     {
