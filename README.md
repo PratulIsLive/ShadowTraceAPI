@@ -2,13 +2,9 @@
 
 > **Where Clues Connect. A REST API for managing digital crime investigations.**
 
-ShadowTrace API is a backend REST API that I built to practice backend development using ASP.NET Core and PostgreSQL while following a clean and modular project structure.
+ShadowTrace API is a backend project built using ASP.NET Core and PostgreSQL. It provides APIs to manage investigation cases, suspects, evidence, case assignments, and activity logs.
 
-The application allows investigators to manage investigation cases, suspects, evidence, case assignments, and activity logs through secure REST APIs. Authentication is implemented using JWT, and role-based authorization ensures that different users can access only the operations they are permitted to perform.
-
-While building this project, I organized the application using controllers, services, repositories, DTOs, entities, and middleware to keep the code clean, maintainable, and easy to extend.
-
----
+The project uses JWT authentication and role-based authorization for Admin, Supervisor, and Investigator users. It follows a layered structure with Controllers, Services, Repositories, DTOs, and Entities.
 
 ## Tech Stack
 
@@ -20,32 +16,21 @@ While building this project, I organized the application using controllers, serv
 - BCrypt Password Hashing
 - Docker
 - Swagger / OpenAPI
-- REST API
-- Dependency Injection
-
----
 
 ## Features
 
-- User Registration
-- User Login
+- User Registration and Login
 - JWT Authentication
-- Role-Based Authorization (Admin, Supervisor, Investigator)
+- Role-Based Authorization
 - Investigation Case Management
 - Suspect Management
-- Evidence Management
+- Evidence Management and File Upload
 - Case-Suspect Assignment
 - Activity Logging
 - Dashboard Statistics
 - Search, Filtering, Sorting and Pagination
-- Secure File Upload
-- Global Exception Handling Middleware
-- PostgreSQL Database Integration
-- Swagger API Documentation
-- Docker Support
-- Live Deployment on Render
-
----
+- Global Exception Handling
+- PostgreSQL Integration
 
 ## Project Structure
 
@@ -63,34 +48,14 @@ Data
 Migrations
 ```
 
----
-
-## What I Practiced
-
-Building this project helped me gain practical experience with:
-
-- Designing REST APIs
-- JWT Authentication
-- Role-Based Authorization
-- Entity Framework Core
-- Repository Pattern
-- Dependency Injection
-- Global Exception Handling
-- File Upload APIs
-- Search, Filtering, Sorting and Pagination
-- Dashboard Analytics
-- Docker
-- PostgreSQL Integration
-- Deploying an ASP.NET Core API on Render
-
----
-
 ## Deployment
 
-The API is deployed on Render and can be tested using both Swagger and Postman.
+The API is deployed on Render.
 
----
+**Swagger:** https://shadowtraceapi.onrender.com/swagger
 
 ## Author
 
 **Pratul Kumar**
+
+GitHub: https://github.com/PratulIsLive
