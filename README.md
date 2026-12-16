@@ -59,3 +59,7 @@ The API is deployed on Render.
 **Pratul Kumar**
 
 GitHub: https://github.com/PratulIsLive
+
+## License
+
+MIT License
