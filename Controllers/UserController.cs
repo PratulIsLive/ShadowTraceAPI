@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShadowTraceAPI.DTOs.User;
@@ -8,7 +7,7 @@ namespace ShadowTraceAPI.Controllers;
 
 [ApiController]
 [Route("api/users")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin,Supervisor")]
 public class UserController : ControllerBase
 {
     private readonly IUserService _userService;
@@ -18,7 +17,15 @@ public class UserController : ControllerBase
         _userService = userService;
     }
 
+    [HttpGet]
+    public async Task<ActionResult<List<UserSummaryResponse>>> GetAll()
+    {
+        var users = await _userService.GetAllAsync();
+        return Ok(users);
+    }
+
     [HttpPut("{id:int}/role")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> UpdateRole(
         int id,
         UpdateUserRoleRequest request)
@@ -37,6 +44,31 @@ public class UserController : ControllerBase
         return Ok(new
         {
             Message = "User role updated successfully."
+        });
+    }
+
+    [HttpPut("{id:int}/status")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> UpdateStatus(
+        int id,
+        UpdateUserStatusRequest request)
+    {
+        var updated = await _userService.UpdateStatusAsync(
+            id, request.IsActive);
+
+        if (!updated)
+        {
+            return NotFound(new
+            {
+                Message = "User not found."
+            });
+        }
+
+        return Ok(new
+        {
+            Message = request.IsActive
+                ? "User activated successfully."
+                : "User deactivated successfully."
         });
     }
 }
