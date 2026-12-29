@@ -16,7 +16,7 @@ RUN dotnet publish ShadowTraceAPI.csproj \
 
 
 # Runtime Stage
-
+ 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 
 WORKDIR /app

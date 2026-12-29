@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShadowTraceAPI.DTOs.Evidence;
@@ -54,19 +55,20 @@ public class EvidenceController : ControllerBase
 
     // Any authenticated user can view evidence belonging to a case
     [HttpGet("case/{caseId:int}")]
-    public async Task<ActionResult<List<EvidenceSummaryResponse>>> GetByCaseId(int caseId)
+    public async Task<ActionResult<List<EvidenceSummaryResponse>>> GetByCaseId(
+        int caseId)
     {
         var response = await _evidenceService.GetByCaseIdAsync(caseId);
 
         return Ok(response);
     }
 
-    // Admin, Supervisor and Investigator can update evidence details
+    // Admin, Supervisor and Investigator can update evidence
     [Authorize(Roles = "Admin,Supervisor,Investigator")]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<EvidenceResponse>> Update(
         int id,
-        UpdateEvidenceRequest request)
+        [FromForm] UpdateEvidenceRequest request)
     {
         var response = await _evidenceService.UpdateAsync(id, request);
 
