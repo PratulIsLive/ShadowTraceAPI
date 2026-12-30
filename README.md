@@ -2,9 +2,9 @@
 
 > **Where Clues Connect. A REST API for managing digital crime investigations.**
 
-ShadowTrace API is a backend project built using ASP.NET Core and PostgreSQL. It provides APIs to manage investigation cases, suspects, evidence, case assignments, and activity logs.
+ShadowTrace API is a backend project built using ASP.NET Core and PostgreSQL. It provides APIs to manage investigation cases, suspects, evidence, case assignments and activity logs.
 
-The project uses JWT authentication and role-based authorization for Admin, Supervisor, and Investigator users. It follows a layered structure with Controllers, Services, Repositories, DTOs, and Entities.
+The project uses JWT authentication and role-based authorisation for Admin, Supervisor and Investigator users. It follows a layered structure with Controllers, Services, Repositories, DTOs and Entities.
 
 ## Tech Stack
 
@@ -16,15 +16,17 @@ The project uses JWT authentication and role-based authorization for Admin, Supe
 - BCrypt Password Hashing
 - Docker
 - Swagger / OpenAPI
+- Supabase Storage
 
 ## Features
 
 - User Registration and Login
 - JWT Authentication
-- Role-Based Authorization
+- Role-Based Authorisation
 - Investigation Case Management
 - Suspect Management
 - Evidence Management and File Upload
+- Private Evidence Storage using Supabase
 - Case-Suspect Assignment
 - Activity Logging
 - Dashboard Statistics
