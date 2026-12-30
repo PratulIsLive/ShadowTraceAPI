@@ -52,9 +52,11 @@ Migrations
 
 ## Deployment
 
-The API is deployed on Render.
+- **Backend:** Render
+- **Database:** PostgreSQL
+- **File Storage:** Supabase Storage
+- **Swagger:** https://shadowtraceapi.onrender.com/swagger
 
-**Swagger:** https://shadowtraceapi.onrender.com/swagger
 
 ## Author
 
